@@ -35,10 +35,12 @@ oracle_vector_set  collection=<name>  adapter=chroma
 
 `ORACLE_CHROMA_TIMEOUT` (ms, default 10000) is read by the client as before.
 
+Chroma needs no secret: there is no key or token to place. Nothing secret crosses the `x-arra-engine-config` header (it never carries one).
+
 ## Notes
 
-- Moved out of core in arra-oracle-v3 #3143. While core still carries its own `chroma`, this plugin is refused at load (`vectorEngines.chroma is a built-in engine name`): the built-in wins. See `PHASE-B.md`.
-- `vector-proxy-v1` carries no collection name, so one engine server answers its `collection` setting unless the caller sends `x-arra-collection`. arra's client does not send it yet (`PHASE-B.md` in `arra-vector-qdrant`, blocker 1).
+- Moved out of core in arra-oracle-v3 #3143 (phase B): core no longer builds `chroma`, so this plugin is what answers `adapter: "chroma"`. Without it installed, a collection naming it fails with "moved to plugin ... which is not installed"; a config that uses only `lancedb` or `sqlite-vec` never needs it. See `PHASE-B.md`.
+- arra's client sends `x-arra-collection` on every request, so one engine server serves all of a deployment's collections (the `collection` setting is only the default for a caller that sends none). It also sends `x-arra-engine-config` (the collection's `model`, `dataPath`, `pythonVersion`, a credential-free `qdrantUrl`, `cfAccountId`; never a key). This server does not read that header yet: its own settings and environment win. For Chroma that means `dataPath` and `pythonVersion` come from this plugin's `config`, not from the collection.
 - Core scoped Chroma's data dir per tenant (`tenants/<id>/.chromadb`); this engine does not read the tenant header yet.
 - Settings come from `plugin.json`; a value saved on the Plugins page reaches `status`, not the server process.
 - The `chromadb-internal` embedder is not this engine and stays in core.
