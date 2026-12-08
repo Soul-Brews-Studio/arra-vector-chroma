@@ -1,6 +1,6 @@
 {
   "name": "arra-vector-chroma",
-  "version": "0.1.0",
+  "version": "26.12.8-alpha.1436",
   "description": "ChromaDB (through chroma-mcp) as an arra vector engine: adapter \"chroma\" in vector-server.json or ORACLE_VECTOR_DB=chroma. Moved out of core (arra-oracle-v3 #3143).",
   "entry": "./index.ts",
   "tier": "extra",
