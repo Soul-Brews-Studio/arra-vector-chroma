@@ -1,0 +1,20 @@
+{
+  "name": "arra-vector-chroma",
+  "version": "0.1.0",
+  "description": "ChromaDB (through chroma-mcp) as an arra vector engine: adapter \"chroma\" in vector-server.json or ORACLE_VECTOR_DB=chroma. Moved out of core (arra-oracle-v3 #3143).",
+  "entry": "./index.ts",
+  "tier": "extra",
+  "server": { "command": "bun", "args": ["serve.ts"], "healthPath": "/health", "autostart": true },
+  "vectorEngines": [{ "name": "chroma", "protocol": "vector-proxy-v1" }],
+  "apiRoutes": [{ "path": "/api/plugins/arra-vector-chroma/status", "methods": ["GET"], "handler": "status" }],
+  "config": { "pythonVersion": "3.12", "collection": "oracle_knowledge" },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "dataPath": { "type": "string" },
+      "pythonVersion": { "type": "string" },
+      "collection": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}
